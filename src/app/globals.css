@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Identidade da Rumo Proteção Veicular: azul-petróleo + âmbar. */
+@theme {
+  --color-marca-50: #ecf7f6;
+  --color-marca-100: #d0ecea;
+  --color-marca-200: #a3d9d5;
+  --color-marca-500: #1f8f88;
+  --color-marca-600: #137670;
+  --color-marca-700: #0f5f5a;
+  --color-marca-800: #0d4b47;
+  --color-marca-900: #0b3532;
+  --color-tinta: #0f1f1e;
+  --color-destaque: #f5a524;
+  --color-destaque-100: #fdf1dc;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f8f8;
+  color: var(--color-tinta);
+}
+
+@media print {
+  .nao-imprimir { display: none !important; }
+  body { background: white; }
 }

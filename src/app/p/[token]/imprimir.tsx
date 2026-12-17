@@ -1,0 +1,8 @@
+"use client";
+export function BotaoImprimir() {
+  return (
+    <button onClick={() => window.print()} className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold hover:bg-slate-50">
+      Salvar em PDF
+    </button>
+  );
+}
