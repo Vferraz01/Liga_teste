@@ -4,6 +4,9 @@ Sistema que **emite uma negociação de proteção veicular**: o vendedor cadast
 
 Teste prático para Desenvolvedor(a) Full Stack Júnior (LIGA / Pancore).
 
+- **App publicado:** https://liga-teste-gilt.vercel.app
+- **Manual de como cotar (com telas):** [docs/manual-como-cotar.md](docs/manual-como-cotar.md)
+
 ## Acessos de teste
 
 | Perfil | E-mail | Senha |
