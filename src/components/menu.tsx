@@ -10,7 +10,11 @@ type Grupo = { titulo?: string; itens: Item[] };
 export function Menu({ grupos, usuario, papel, sair }: { grupos: Grupo[]; usuario: string; papel: string; sair: () => Promise<void> }) {
   const caminho = usePathname();
   const [aberto, setAberto] = useState(false);
-  const ativo = (href: string) => (href === "/" ? caminho === "/" : caminho === href || caminho.startsWith(href + "/"));
+  // Ativo = o item de caminho mais específico que casa com a URL atual.
+  const todos = grupos.flatMap((g) => g.itens.map((i) => i.href));
+  const casa = (href: string) => (href === "/" ? caminho === "/" : caminho === href || caminho.startsWith(href + "/"));
+  const maisEspecifico = todos.filter(casa).sort((a, b) => b.length - a.length)[0];
+  const ativo = (href: string) => href === maisEspecifico;
 
   const conteudo = (
     <nav className="flex h-full flex-col gap-6 p-4">
