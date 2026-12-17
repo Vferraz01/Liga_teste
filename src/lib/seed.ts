@@ -20,8 +20,9 @@ let pronto = false;
 export async function garantirCarga(): Promise<void> {
   if (pronto) return;
   const c = db();
-  const { count, error } = await c.from("regionais").select("id", { count: "exact", head: true });
-  if (error) throw new Error(`Banco sem schema? Rode supabase/schema.sql. (${error.message})`);
+  // Olha a última tabela da carga: se uma carga anterior parou no meio, completa (upsert é idempotente).
+  const { count, error } = await c.from("tabelas").select("id", { count: "exact", head: true });
+  if (error) throw new Error(`Não foi possível acessar o banco: ${error.message}. Confira as variáveis de ambiente e se o supabase/schema.sql foi aplicado.`);
 
   if (!count) {
     const passos: [string, object[]][] = [

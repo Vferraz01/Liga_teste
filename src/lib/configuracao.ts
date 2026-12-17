@@ -62,7 +62,7 @@ export async function salvarServico(s: Servico, novo = false): Promise<R> {
   if (!nome) return { ok: false, erro: "Informe o nome" };
   const id = novo ? slug(nome) : s.id;
   if (novo && !(await idLivre("servicos", id))) return { ok: false, erro: "Já existe um serviço com esse nome" };
-  return salvar("servicos", { id, nome, tipo: s.tipo?.trim() || null }, "/configuracao/servicos");
+  return salvar("servicos", { id, nome, tipo: s.tipo?.trim() || null, descricao: s.descricao?.trim() || null }, "/configuracao/servicos");
 }
 
 // ---------- Adicionais ----------

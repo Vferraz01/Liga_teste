@@ -33,7 +33,8 @@ create table if not exists categorias (
 create table if not exists servicos (
   id text primary key,
   nome text not null,
-  tipo text
+  tipo text,
+  descricao text
 );
 
 create table if not exists adicionais (

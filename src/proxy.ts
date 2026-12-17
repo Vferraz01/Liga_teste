@@ -21,7 +21,8 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getUser();
+  if (error) console.error("[proxy] getUser:", error.name, error.status, error.message);
 
   const caminho = request.nextUrl.pathname;
   const publica = PUBLICAS.some((p) => caminho === p || caminho.startsWith(p));
