@@ -4,10 +4,8 @@ Guia rápido para o vendedor emitir uma negociação do começo ao fim. Leva uns
 
 **Endereço:** https://liga-teste-gilt.vercel.app
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Vendedor | `vendedor@rumo.app` | `Rumo@2026` |
-| Administrador | `admin@rumo.app` | `Rumo@2026` |
+Os acessos de teste (vendedor e administrador) estão no README e no formulário de entrega.
+
 
 ---
 
