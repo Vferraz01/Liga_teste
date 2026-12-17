@@ -138,3 +138,12 @@ alter table listas_veiculos enable row level security;
 alter table perfis enable row level security;
 alter table negociacoes enable row level security;
 alter table cotacoes enable row level security;
+
+-- ---------- Permissões da API ----------
+-- Só a chave secreta (papel service_role, usada no servidor) acessa as tabelas.
+-- A chave pública (anon/authenticated) não recebe permissão nenhuma.
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+revoke all on all tables in schema public from anon, authenticated;
+revoke all on all sequences in schema public from anon, authenticated;
