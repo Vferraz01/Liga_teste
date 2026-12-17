@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { Aviso, Logo } from "@/components/ui";
 import { sessaoAtual } from "@/lib/auth";
-import { garantirCarga, USUARIOS_DE_TESTE } from "@/lib/seed";
+import { garantirCarga } from "@/lib/seed";
 import { FormLogin } from "./form";
 
 export const metadata = { title: "Entrar" };
@@ -36,14 +36,6 @@ export default async function PaginaLogin() {
           <h2 className="text-2xl font-bold tracking-tight">Entrar</h2>
           <p className="mb-6 mt-1 text-sm text-slate-600">Use seu e-mail e senha da Rumo.</p>
           {erroCarga ? <Aviso tipo="erro">Sistema indisponível: {erroCarga}</Aviso> : <FormLogin />}
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
-            <p className="mb-2 font-semibold text-slate-800">Acessos de teste</p>
-            {USUARIOS_DE_TESTE.map((u) => (
-              <p key={u.email}>
-                <span className="font-medium capitalize">{u.papel}</span>: {u.email} · {u.senha}
-              </p>
-            ))}
-          </div>
         </div>
       </section>
     </main>

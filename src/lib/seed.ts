@@ -7,7 +7,7 @@ const dados = dadosJson as unknown as Dados;
 
 export const USUARIOS_DE_TESTE = [
   { email: "admin@rumo.app", senha: "Rumo@2026", nome: "Ana Admin", papel: "admin", base_id: "ligados-internos", whatsapp: "11999990001" },
-  { email: "vendedor@rumo.app", senha: "Rumo@2026", nome: "Victor Vendedor", papel: "vendedor", base_id: "ligados-internos", whatsapp: "11999990002" },
+  { email: "vendedor@rumo.app", senha: "Rumo@2026", nome: "Vinicius", papel: "vendedor", base_id: "ligados-internos", whatsapp: "11999990002" },
 ] as const;
 
 let pronto = false;
