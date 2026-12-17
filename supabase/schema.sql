@@ -117,7 +117,7 @@ create index if not exists cotacoes_negociacao_idx on cotacoes(negociacao_id);
 
 -- R26: a cotação gerada é um retrato que nunca muda.
 create or replace function bloquear_alteracao_cotacao() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   raise exception 'Cotação gerada não pode ser alterada: gere uma nova.';
 end $$;
