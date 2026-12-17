@@ -88,6 +88,7 @@ npm test
 
 **Suposições registradas**
 - **Data da cotação:** por padrão é hoje (horário de Brasília). O campo pode ser alterado para conferir tabelas antigas, como no caso P08.
+- **Estado de circulação obrigatório no cadastro:** o playbook lista o estado entre os dados do veículo e ele define a regional e o preço, então a tela sempre pede. A regra R2 (cotar sem estado quando a base atende uma regional só) está implementada e testada no motor.
 - **Base:** o vendedor cota pela base do seu usuário. O administrador pode escolher a base no cotador.
 - **Gerar sem plano escolhido** é permitido: a proposta mostra todos os planos, e a adesão é a de tabela (R23).
 - **Sobreposição de faixas:** na edição das tabelas, faixas da mesma categoria não podem se sobrepor, e o teto é recalculado pelo maior "até" (R11).
