@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description: "Cotação e propostas da Rumo Proteção Veicular",
 };
 
+// Tudo depende de login e do banco: nada é pré-renderizado no build.
+export const dynamic = "force-dynamic";
+
 export const viewport: Viewport = { themeColor: "#0f5f5a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
